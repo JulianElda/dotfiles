@@ -12,7 +12,7 @@ let
   publicHost = "telemachos.julianelda.io";
   # The claude version `just probe` passed against. A flake update that moves
   # claude-code fails the rebuild until it is probed again (see docs/setup.md).
-  claudeVersion = "2.1.322";
+  claudeVersion = "2.1.329";
 
   docker = config.virtualisation.docker.package;
   agentDir = "/run/telemachos-ssh";
@@ -92,8 +92,8 @@ in
     assertion = pkgs.claude-code.version == claudeVersion;
     message = ''
       claude-code is ${pkgs.claude-code.version}, but telemachos's image is pinned to ${claudeVersion}.
-      Probe the new version, then set claudeVersion in this file:
-        cd ~/workspace/telemachos && NIXPKGS_ALLOW_UNFREE=1 nix shell --impure --inputs-from ~/.config/nixos nixpkgs#claude-code -c just probe
+      Probe it and update the pin:
+        cd ~/.config/nixos && just bump-claude
     '';
   }];
 

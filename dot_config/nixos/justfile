@@ -1,0 +1,38 @@
+# NixOS config tasks.
+
+set shell := ["bash", "-euo", "pipefail", "-c"]
+
+host := `hostname`
+
+# List the recipes.
+default:
+    @just --list
+
+# Update the flake, probe claude-code if it moved, then switch. A failed step restores flake.lock.
+update:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    lock=$(mktemp)
+    cp flake.lock "$lock"
+    trap 'cp "$lock" flake.lock; rm -f "$lock"; echo "update stopped: flake.lock restored" >&2' EXIT
+    nix flake update
+    just bump-claude
+    trap 'rm -f "$lock"' EXIT
+    sudo nixos-rebuild switch --flake .
+
+# Probe this flake's claude-code against telemachos and pin both hosts to it (7 tiny real turns).
+bump-claude:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    pkg=".#nixosConfigurations.{{ host }}.pkgs.claude-code"
+    version=$(nix eval --raw "$pkg.version")
+    pinned=$(rg -o -r '$1' 'claudeVersion = "([^"]+)";' "hosts/{{ host }}/telemachos.nix")
+    if [[ $version == "$pinned" ]]; then
+      echo "claude-code is still $version, no probe needed"
+      exit 0
+    fi
+    claude=$(nix build --no-link --print-out-paths "$pkg")
+    echo "claude-code $pinned -> $version, probing"
+    (cd ~/workspace/telemachos && PATH="$claude/bin:$PATH" just probe)
+    sd 'claudeVersion = "[^"]+";' "claudeVersion = \"$version\";" hosts/*/telemachos.nix
+    echo "pinned claude-code $version"
