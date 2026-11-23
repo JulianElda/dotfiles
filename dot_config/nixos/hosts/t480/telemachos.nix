@@ -45,7 +45,14 @@ let
       git
       openssh # git over ssh, and ssh-keygen for signed commits
       tini
-    ]);
+    ]) ++ [
+      # `nix develop` runs each repo's own dev shell through the host's daemon
+      # (the store and socket mounts below). The daemon's own nix, so they match.
+      config.nix.package
+      # chromium can't start its sandbox here (no setuid, no user namespaces).
+      # Runs the dev shell's chromium from PATH; STELE_CHROMIUM points at it.
+      (pkgs.writeShellScriptBin "chromium-no-sandbox" ''exec chromium --no-sandbox "$@"'')
+    ];
     pathsToLink = [ "/bin" ];
   };
 
@@ -112,6 +119,16 @@ in
       # Names this machine's log and comment files in the shared folder; unique per machine.
       # Not the default hostname(): inside the container that is the container id.
       TELEMACHOS_MACHINE = config.networking.hostName;
+      # Tells item chats to use nix develop -c, and those of runs-on: host items
+      # that docker, FUSE and unmounted credentials are out of reach.
+      TELEMACHOS_RUNS_ON = "container";
+      # nix develop through the host's daemon; the image has no /etc/nix/nix.conf.
+      NIX_REMOTE = "daemon";
+      NIX_CONFIG = "experimental-features = nix-command flakes";
+      # hestia's stele render.ts execs this instead of `chromium`.
+      STELE_CHROMIUM = "chromium-no-sandbox";
+      # kleidos's vault tests refuse tmpfs (fsync is a no-op there); ~/workspace is the real disk.
+      KLEIDOS_TEST_SCRATCH = "${home}/workspace/.cache/kleidos-test";
       TELEMACHOS_ACCESS_TEAM = "https://calm-bonus-2b28.cloudflareaccess.com";
       TELEMACHOS_ACCESS_AUD = "6b478afaa0268205c324283837b44359843394d7b83d7d5aaa41f7f4dab46f0e";
       TELEMACHOS_OWNER_EMAIL = "julius.polar@gmail.com";
@@ -123,9 +140,17 @@ in
     # Its own network: on the default bridge any other container could reach
     # the server without Cloudflare headers, which counts as local.
     networks = [ name ];
+    # Both exec. nix develop's TMPDIR is under /tmp, and test suites run the
+    # binaries they build there (go test, kleidos's e2e); bunx runs package bins
+    # from ~/.bun. noexec would protect nothing: ~/workspace allows exec anyway.
     tmpFs = {
-      "/tmp" = [ "mode=1777" ];
-      ${home} = [ "uid=${toString uid}" "gid=${toString gid}" "mode=0700" ];
+      "/tmp" = [ "mode=1777" "exec" ];
+      ${home} = [ "uid=${toString uid}" "gid=${toString gid}" "mode=0700" "exec" ];
+      # Parents of the binds below (~/.config/git, ~/.local/bin/ontos, …), which
+      # docker would otherwise create root-owned, so nothing could write there:
+      # chromium keeps its profile and crash database in ~/.config/chromium.
+      "${home}/.config" = [ "uid=${toString uid}" "gid=${toString gid}" "mode=0755" ];
+      "${home}/.local" = [ "uid=${toString uid}" "gid=${toString gid}" "mode=0755" "exec" ];
     };
     extraOptions = [
       "--read-only"
@@ -150,6 +175,17 @@ in
       (bindRo "${home}/.local/bin/ontos")
       (bindRo "${home}/.config/ontos")
       (bind "${home}/Dropbox/ontos")
+      # Each repo's dev-shell closure, over the image's own store (whose paths
+      # the host store holds too). The daemon builds and fetches on the host for
+      # an untrusted user (trusted-users = root): it can't add substituters,
+      # import unsigned paths or change settings. The directory, not the socket,
+      # so a daemon restart's new socket shows up.
+      (bindRo "/nix/store")
+      (bind "/nix/var/nix/daemon-socket")
+      # The host's fontconfig (fonts and rendering rules; its conf.d links into
+      # the store), so chromium lays text out as on the host: same line breaks
+      # in stele's PDFs. makeFontsConf's fonts alone break lines differently.
+      "--mount=type=bind,src=${config.environment.etc.fonts.source},dst=/etc/fonts,readonly"
     ];
   };
 
