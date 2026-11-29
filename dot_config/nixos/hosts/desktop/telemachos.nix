@@ -11,7 +11,7 @@ let
   publicHost = "telemachos-desktop.julianelda.io";
   # The claude version `just probe` passed against. A flake update that moves
   # claude-code fails the rebuild until it is probed again (see docs/setup.md).
-  claudeVersion = "2.1.329";
+  claudeVersion = "2.1.332";
 
   docker = config.virtualisation.docker.package;
   agentDir = "/run/telemachos-ssh";
