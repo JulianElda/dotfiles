@@ -190,12 +190,20 @@ in
 
   systemd.services."docker-${name}" = {
     requires = [ "docker-network-${name}.service" ];
-    after = [ "docker-network-${name}.service" ];
+    wants = [ "network-online.target" ];
+    after = [ "docker-network-${name}.service" "network-online.target" ];
     # The stock pre-start streams the whole 4 GB image into docker on every
     # start, a minute or more. The tag is a hash of the image, so load it only
     # when that tag is missing, and drop the tags older builds left.
     serviceConfig.ExecStartPre = lib.mkForce [
       (pkgs.writeShellScript "${name}-load" ''
+        # Docker hands a container the host's nameservers once, at start. At boot
+        # NetworkManager reaches network-online before resolvconf writes any, so a
+        # container started then has no DNS until restarted: wait for one (60 s).
+        for _ in $(${pkgs.coreutils}/bin/seq 60); do
+          ${pkgs.gnugrep}/bin/grep -q '^nameserver' /etc/resolv.conf && break
+          ${pkgs.coreutils}/bin/sleep 1
+        done
         ${docker}/bin/docker rm -f ${name} || true
         if ! ${docker}/bin/docker image inspect ${imageRef} >/dev/null 2>&1; then
           ${image} | ${docker}/bin/docker load
