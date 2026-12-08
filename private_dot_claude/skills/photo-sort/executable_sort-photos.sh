@@ -2,7 +2,8 @@
 # Rename camera files (ORF/ORI/JPG stills, MOV movies, WAV voice notes) to
 # YYYY-MM-DD-HHMMSS_<name>.<ext> and move them into MM_YYYY/ inside the same
 # folder, dated by when they were shot. Phone photos that arrive already named
-# "YYYY-MM-DD HH.MM.SS.jpg" get the camera model as <name> instead.
+# "YYYY-MM-DD HH.MM.SS.jpg" or "YYYYMMDD_HHMMSSmmm.jpg" get the camera model
+# as <name> instead.
 # Movies are first geotagged from the OI.Share GPS logs in ../gpslog, if any.
 # Dry run by default; --apply tags and moves the files. Sidecar .xmp files are
 # untouched.
@@ -89,7 +90,8 @@ tag=TestName
 # spec asks for, so it must not be converted (exiftool's default). The file
 # modification time is never used: it reads ~2 hours off after the card copy.
 #
-# The last assignment covers phone photos already named after their date: the
+# The last assignment covers phone photos already named after their date, as
+# "YYYY-MM-DD HH.MM.SS" or (since 2026-11) "YYYYMMDD_HHMMSSmmm": the
 # original name would only repeat the date, so the model (spaces and slashes
 # made hyphens) takes its place. For every other file the expression returns
 # undef and the assignment drops out. %-c appends -1, -2 when two phone shots
@@ -105,7 +107,7 @@ tag=TestName
 # stderr, so with 2>&1 a warning lands mid-way through a move line and the
 # filter drops the whole spliced line, hiding moves from the dry run.
 # shellcheck disable=SC2016 # the $ expressions are exiftool's, not bash's
-phone='$_ = $self->GetValue("FileName") =~ /^\d{4}-\d\d-\d\d \d\d\.\d\d\.\d\d\b/ ? s/[ \/]+/-/gr : undef'
+phone='$_ = $self->GetValue("FileName") =~ /^(\d{4}-\d\d-\d\d \d\d\.\d\d\.\d\d|\d{8}_\d{6}(\d{3})?)\b/ ? s/[ \/]+/-/gr : undef'
 
 # Target for date tag $1, with $2 after the date in the name.
 target() {

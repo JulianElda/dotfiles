@@ -27,7 +27,10 @@ The formats come from the Olympus E-M1 Mark III manual:
 - The original name is kept, and the extension is lowercased.
 - **Phone photos are the exception.** They arrive already named after their
   capture time, like `2026-10-17 16.13.01.JPG` (Sony Xperia `XQ-ES54`, with a
-  correct `DateTimeOriginal` and a +02:00 offset). Keeping that name would only
+  correct `DateTimeOriginal` and a +02:00 offset). Since November 2026 the
+  same phone names them `20261113_112016440.JPG` (date, time, milliseconds),
+  and the time in that name runs 1–5 s ahead of `DateTimeOriginal`. That is
+  expected, so don't report it. Keeping that name would only
   repeat the date, so the EXIF `Model` takes its place, with spaces and
   slashes turned into hyphens:
   `10_2026/jpg/2026-10-17-161301_XQ-ES54.jpg`. Phone photos are recognised by that
