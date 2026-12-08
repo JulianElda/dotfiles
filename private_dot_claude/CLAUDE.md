@@ -84,11 +84,45 @@ Interactive zsh aliases `ls` to `eza` and `cat` to `bat`; use `\ls`, `\cat` or
 - `docker`
 - `docker compose`
 
+## Secrets (kleidos)
+
+Credentials live in `kleidos`, an age-encrypted key/value vault. When a command
+needs one, take it from there: don't ask for it to be pasted into the chat, and
+don't search dotfiles, `.env` files or shell history for it.
+
+- **Hand secrets to a command with `run`**: `kleidos run --only DB_USER,DB_PASSWORD
+  -- psql -h localhost`. Values reach the child through its environment, never
+  argv or stdout. `--optional K` injects a key only if present, for a key whose
+  absence is normal; a key under `--only` must exist.
+- **Never put a value in argv** (`--token "$(…)"`, a URL with credentials in it,
+  `sh -c 'tool --password "$PW"'`): `/proc/<pid>/cmdline` is world-readable. Use
+  the tool's env var, stdin or a config file option; if it only accepts the
+  secret as an argument, say so instead of working around it.
+- **Check existence with `has`**: `kleidos has K1 K2` prints nothing, exits 0 if
+  all exist, 121 naming the absent ones. `kleidos list --names` lists keys. Not
+  `get`: it needs a terminal on stderr and exits 125 under Claude Code whether
+  or not the key exists.
+- **`reveal` only when the plaintext really must pass through you** (it is an
+  `ask` verb); whatever it prints is in the transcript. In scripts use
+  `kleidos reveal -0 K…` (NUL-delimited, request order), never `V=$(kleidos
+  reveal K)`, which strips trailing newlines.
+- **A missing key**: name it and ask the user to store it with `kleidos set KEY`
+  in their own terminal (it prompts with echo off). Don't invent a value or fall
+  back to another source. A value a program produces goes in through stdin:
+  `printf %s "$v" | kleidos set KEY --stdin` (stores the exact bytes).
+- Keys match `[A-Z_][A-Z0-9_]*`; empty values and NUL are refused.
+- Don't use `export` or `copy` unless asked, and never read the identity file
+  (`~/.local/share/kleidos/identity`).
+- Exit codes 120 and up are kleidos's own (126/127: `run` could not exec the
+  command); anything below 120 from `run` is the child's.
+
 ## System Configuration
 
 NixOS, so the system is declarative — packages cannot be installed imperatively.
 
-- The config flake is `~/.config/nixos`, **not** `/etc/nixos`.
+- The config flake is `~/.config/nixos`, **not** `/etc/nixos`. It is chezmoi-managed
+  and not a git repo itself: its history is in the chezmoi source repo, and every
+  edit to it needs `chezmoi add` (see Dotfiles below).
 - User tools are declared in `home.packages` in
   `~/.config/nixos/common/cli-tools.nix` (CLI) and `common/desktop-apps.nix` (GUI).
 - Rebuild: `sudo nixos-rebuild switch --flake ~/.config/nixos`

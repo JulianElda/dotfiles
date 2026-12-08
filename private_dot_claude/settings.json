@@ -31,7 +31,15 @@
       "Bash(uvx ty *)",
       "Bash(uvx --with pyyaml ty *)",
       "Bash(pragma:*)",
-      "Bash(ontos:*)"
+      "Bash(ontos:*)",
+      "Bash(kleidos set:*)",
+      "Bash(kleidos get:*)",
+      "Bash(kleidos list:*)",
+      "Bash(kleidos has:*)",
+      "Bash(kleidos delete:*)",
+      "Bash(kleidos rename:*)",
+      "Bash(kleidos import:*)",
+      "Bash(kleidos run:*)"
     ],
     "deny": [
       "Read(**/.env)",
@@ -42,9 +50,15 @@
       "Read(**/*.key)",
       "Read(**/.credentials.json)",
       "Edit(**/.env)",
-      "Edit(**/.env.*)"
+      "Edit(**/.env.*)",
+      "Read(//home/julian/.local/share/kleidos/identity)"
     ],
-    "defaultMode": "auto"
+    "defaultMode": "auto",
+    "ask": [
+      "Bash(kleidos reveal:*)",
+      "Bash(kleidos copy:*)",
+      "Bash(kleidos export:*)"
+    ]
   },
   "model": "opus[1m]",
   "hooks": {
