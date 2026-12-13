@@ -147,6 +147,17 @@ Dotfiles are managed with `chezmoi`. The source repo is `~/.local/share/chezmoi`
   compiled into `~/.cache/bat`, which chezmoi does not manage. Run `bat cache --build`
   after adding or changing a theme, on a fresh machine after `chezmoi apply`, and
   when bat warns about an outdated cache after a nixpkgs update.
+- The chezmoi source repo (`JulianElda/dotfiles`) is **public**. `private_` only sets
+  file mode 0600; the contents are still committed in plaintext. Never `chezmoi add`
+  a file holding secrets or personal data.
+- apokryphon's live taxonomy lives in Dropbox, not in chezmoi:
+  `~/.config/apokryphon/taxonomy.yaml` is a chezmoi-managed **symlink** to
+  `~/Dropbox/apokryphon/taxonomy.yaml`. Its tag vocabulary names people and
+  organisations, so it must never enter the public repo. Never `chezmoi add` the
+  target, never replace the link with a regular file, and never move the file into
+  `~/Dropbox/Vault/`, which is the gocryptfs cipherdir. `mkdir` and `-new-tag`
+  write through the link, so amendments need no `chezmoi add`. The accepted cost:
+  Dropbox can read folder and tag names that the vault itself encrypts.
 
 ## Knowledge (ontos)
 

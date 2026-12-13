@@ -1,0 +1,17 @@
+version: 1
+vault:
+    cipherdir: /home/julian/Dropbox/Vault
+    mountpoint: /home/julian/Vaults/Documents
+    idle: 5m0s
+    extpass:
+        - kleidos
+        - run
+        - --only
+        - APOKRYPHON_VAULT_PASS
+        - --
+        - sh
+        - -c
+        - printf %s "$APOKRYPHON_VAULT_PASS"
+taxonomy: /home/julian/.config/apokryphon/taxonomy.yaml
+journal: /home/julian/.local/state/apokryphon/journal.log
+tmpdir: /tmp
