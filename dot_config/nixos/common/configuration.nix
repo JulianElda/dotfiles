@@ -115,6 +115,12 @@
 
   virtualisation.docker.enable = true;
 
+  # Run arm64-only images (docker run --platform linux/arm64) through qemu-user.
+  boot.binfmt.emulatedSystems = [ "aarch64-linux" ];
+  # Kernel preloads a static qemu (fix-binary), so it works inside containers,
+  # where the /nix/store interpreter path does not exist.
+  boot.binfmt.preferStaticEmulators = true;
+
   users.users."julian" = {
     isNormalUser = true;
     description = "Julian";
