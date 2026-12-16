@@ -30,7 +30,6 @@
       "Bash(uvx ruff *)",
       "Bash(uvx ty *)",
       "Bash(uvx --with pyyaml ty *)",
-      "Bash(pragma:*)",
       "Bash(ontos:*)",
       "Bash(kleidos set:*)",
       "Bash(kleidos get:*)",

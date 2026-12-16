@@ -6,8 +6,7 @@
 #
 #   bash ~/.local/share/chezmoi/post-install.sh
 #
-# Needs Dropbox logged in and synced: the ontos store and the pragma content
-# folder live there. Idempotent - every step checks before it acts, so on a
+# Needs Dropbox logged in and synced: the ontos store lives there. Idempotent - every step checks before it acts, so on a
 # machine that is already set up it only refreshes allowed_signers, the bat
 # cache and the binaries in ~/.local/bin.
 
@@ -16,7 +15,7 @@ set -euo pipefail
 GH_USER=JulianElda
 WORKSPACE="$HOME/workspace"
 # Cloned on every machine; the rest of the account is cloned by hand when needed.
-REPOS=(arche dotfiles hestia julianelda.io kleidos ontos pragma)
+REPOS=(arche dotfiles hestia julianelda.io kleidos ontos)
 
 KEY="$HOME/.ssh/id_ed25519" # ~/.gitconfig signs with $KEY.pub
 SIGNERS="$HOME/.ssh/allowed_signers"
@@ -192,8 +191,8 @@ info "apokryphon"
   CGO_ENABLED=0 go build -o "$BIN_DIR/apokryphon" ./cmd/apokryphon)
 echo "$BIN_DIR/apokryphon"
 
-# Each repo's setup.sh builds the binary into ~/.local/bin and links its skills.
-# The Claude Code lines both scripts print are already in the chezmoi-managed
+# ontos's setup.sh builds the binary into ~/.local/bin and links its skills.
+# The Claude Code lines it prints are already in the chezmoi-managed
 # ~/.claude/settings.json and CLAUDE.md.
 
 info "ontos"
@@ -207,11 +206,6 @@ if [ ! -f "$ontos_config" ]; then
   printf 'store = "~/Dropbox/ontos"\n' >"$ontos_config"
 fi
 "$WORKSPACE/ontos/scripts/setup.sh"
-
-info "pragma"
-
-# Its config is managed by chezmoi and already points at ~/Dropbox/pragma.
-"$WORKSPACE/pragma/scripts/setup.sh"
 
 # --- done ------------------------------------------------------------------
 
