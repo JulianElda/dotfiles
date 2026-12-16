@@ -1,5 +1,7 @@
 # dotfiles
 
+> All go unto one place; all are of the dust, and all turn to dust again.
+
 NixOS + home-manager configuration, managed with [chezmoi](https://chezmoi.io).
 
 ## New machine
