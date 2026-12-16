@@ -86,16 +86,23 @@
 
   users.defaultUserShell = pkgs.zsh;
 
-  # Canon PIXMA TS3500 over USB. Its USB printer interface has no IPP-over-USB
-  # (protocol 4), so ipp-usb cannot make it driverless; gutenprint stops at the
-  # TS31xx. Canon's own cnijfilter2 ships canonts3500.ppd.
-  services.printing = {
+  # Canon PIXMA TS3500 on the home Wi-Fi (joined via WPS). Over the network it
+  # speaks IPP Everywhere/AirPrint (pwg-raster, urf) and eSCL, so no Canon
+  # driver is needed. CUPS turns the printer's DNS-SD advertisement into a
+  # temporary driverless queue by itself; no hardware.printers.ensurePrinters,
+  # whose `-m everywhere` would query the printer in cups.service's postStart
+  # and fail the unit whenever the printer is off or the laptop is away.
+  services.printing.enable = true;
+  services.avahi = {
     enable = true;
-    drivers = [ pkgs.cnijfilter2 ];
+    nssmdns4 = true;
+    openFirewall = true;
   };
-  # Its scanner is covered by sane-backends' pixma backend; the scanner and lp
-  # groups below grant access to the USB device.
-  hardware.sane.enable = true;
+  # Scanning over eSCL via sane-airscan, found through the same mDNS records.
+  hardware.sane = {
+    enable = true;
+    extraBackends = [ pkgs.sane-airscan ];
+  };
 
   services.pulseaudio.enable = false;
   security.rtkit.enable = true;
