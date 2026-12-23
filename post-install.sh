@@ -38,7 +38,7 @@ done
 
 EMAIL="$(git config --global user.email)" || die "no user.email in ~/.gitconfig - run chezmoi apply first"
 
-[ -d "$HOME/Dropbox/ontos/entries" ] || die "$HOME/Dropbox/ontos not found - log in to Dropbox and let it sync first"
+[ -d "$HOME/Dropbox/Apps/ontos/entries" ] || die "$HOME/Dropbox/Apps/ontos not found - log in to Dropbox and let it sync first"
 
 echo "host  : $(hostname)"
 echo "email : $EMAIL"
@@ -203,7 +203,7 @@ info "ontos"
 ontos_config="$HOME/.config/ontos/config.toml"
 if [ ! -f "$ontos_config" ]; then
   mkdir -p "$(dirname "$ontos_config")"
-  printf 'store = "~/Dropbox/ontos"\n' >"$ontos_config"
+  printf 'store = "~/Dropbox/Apps/ontos"\n' >"$ontos_config"
 fi
 "$WORKSPACE/ontos/scripts/setup.sh"
 

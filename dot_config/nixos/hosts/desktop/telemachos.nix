@@ -173,7 +173,7 @@ in
       # ontos, which the SessionStart hook runs, and its store.
       (bindRo "${home}/.local/bin/ontos")
       (bindRo "${home}/.config/ontos")
-      (bind "${home}/Dropbox/ontos")
+      (bind "${home}/Dropbox/Apps/ontos")
       # Each repo's dev-shell closure, over the image's own store (whose paths
       # the host store holds too). The daemon builds and fetches on the host for
       # an untrusted user (trusted-users = root): it can't add substituters,
