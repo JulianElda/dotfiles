@@ -58,6 +58,16 @@
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;
 
+  # nixpkgs trails claude-code's releases by days, so build its package from
+  # Anthropic's own release manifest (version and hashes). `just update` refreshes it.
+  nixpkgs.overlays = [
+    (final: prev: {
+      claude-code = prev.claude-code.override {
+        manifest = prev.lib.importJSON ./claude-manifest.json;
+      };
+    })
+  ];
+
   nix.settings.experimental-features = ["nix-command" "flakes"];
 
   # List packages installed in system profile.

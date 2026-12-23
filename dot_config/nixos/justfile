@@ -8,17 +8,28 @@ host := `hostname`
 default:
     @just --list
 
-# Update the flake, probe claude-code if it moved, then switch. A failed step restores flake.lock.
+# Update the flake and claude-code, probe claude-code if it moved, then switch. A failed step restores both.
 update:
     #!/usr/bin/env bash
     set -euo pipefail
-    lock=$(mktemp)
-    cp flake.lock "$lock"
-    trap 'cp "$lock" flake.lock; rm -f "$lock"; echo "update stopped: flake.lock restored" >&2' EXIT
+    backup=$(mktemp -d)
+    cp flake.lock common/claude-manifest.json "$backup"
+    trap 'cp "$backup/flake.lock" flake.lock; cp "$backup/claude-manifest.json" common/claude-manifest.json; rm -rf "$backup"; echo "update stopped: flake.lock and claude-manifest.json restored" >&2' EXIT
     nix flake update
+    just fetch-claude
     just bump-claude
-    trap 'rm -f "$lock"' EXIT
+    trap 'rm -rf "$backup"' EXIT
     sudo nixos-rebuild switch --flake .
+
+# Fetch the newest claude-code release manifest, which the overlay in common/configuration.nix builds from.
+fetch-claude:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    releases=https://downloads.claude.ai/claude-code-releases
+    version=$(curl -fsSL "$releases/latest") # or "$releases/stable", about a week behind
+    # Through a variable, so a failed download leaves the old manifest in place.
+    manifest=$(curl -fsSL "$releases/$version/manifest.zst.json")
+    printf '%s\n' "$manifest" > common/claude-manifest.json
 
 # Probe this flake's claude-code against telemachos and pin both hosts to it (7 tiny real turns).
 bump-claude:
