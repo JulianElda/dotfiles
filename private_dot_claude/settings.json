@@ -69,6 +69,10 @@
             "type": "command",
             "command": "~/.claude/hooks/deny-exec-escapes.py",
             "timeout": 5
+          },
+          {
+            "type": "command",
+            "command": "typos"
           }
         ]
       }
@@ -79,6 +83,52 @@
           {
             "type": "command",
             "command": "ontos context"
+          },
+          {
+            "type": "command",
+            "command": "typos"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit|MultiEdit|Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "typos"
+          }
+        ]
+      }
+    ],
+    "PostToolUseFailure": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "typos"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "typos"
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "typos"
           }
         ]
       }
