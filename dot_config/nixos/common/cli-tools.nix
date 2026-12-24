@@ -1,5 +1,5 @@
 # Headless CLI tools and runtimes.
-{ pkgs, ... }:
+{ pkgs, typos, ... }:
 
 {
   home.packages = with pkgs; [
@@ -77,6 +77,7 @@
 
     # ai coding agents
     claude-code
+    typos.packages.${pkgs.stdenv.hostPlatform.system}.default # lints what claude edits
   ];
 
   # nix-index with the prebuilt database from the nix-index-database flake

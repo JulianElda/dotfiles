@@ -84,7 +84,28 @@
         "home-manager": "home-manager",
         "nix-index-database": "nix-index-database",
         "nixpkgs": "nixpkgs",
-        "plasma-manager": "plasma-manager"
+        "plasma-manager": "plasma-manager",
+        "typos": "typos"
+      }
+    },
+    "typos": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798135272,
+        "narHash": "sha256-ScUlCmldC9ndExBdLo+GPLeFXb3AEiXcsHex070szos=",
+        "owner": "JulianElda",
+        "repo": "typos",
+        "rev": "e63500546f6adf2057bacd412a56cba642d89fab",
+        "type": "github"
+      },
+      "original": {
+        "owner": "JulianElda",
+        "repo": "typos",
+        "type": "github"
       }
     }
   },
