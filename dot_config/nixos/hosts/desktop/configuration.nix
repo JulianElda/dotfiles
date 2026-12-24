@@ -4,7 +4,6 @@
   imports = [
     ../../common/configuration.nix
     ./hardware.nix
-    ./telemachos.nix
   ];
 
   networking.hostName = "desktop";

@@ -2,13 +2,11 @@
 
 set shell := ["bash", "-euo", "pipefail", "-c"]
 
-host := `hostname`
-
 # List the recipes.
 default:
     @just --list
 
-# Update the flake and claude-code, probe claude-code if it moved, then switch. A failed step restores both.
+# Update the flake and claude-code, then switch. A failed step restores both.
 update:
     #!/usr/bin/env bash
     set -euo pipefail
@@ -17,7 +15,6 @@ update:
     trap 'cp "$backup/flake.lock" flake.lock; cp "$backup/claude-manifest.json" common/claude-manifest.json; rm -rf "$backup"; echo "update stopped: flake.lock and claude-manifest.json restored" >&2' EXIT
     nix flake update
     just fetch-claude
-    just bump-claude
     trap 'rm -rf "$backup"' EXIT
     sudo nixos-rebuild switch --flake .
 
@@ -30,20 +27,3 @@ fetch-claude:
     # Through a variable, so a failed download leaves the old manifest in place.
     manifest=$(curl -fsSL "$releases/$version/manifest.zst.json")
     printf '%s\n' "$manifest" > common/claude-manifest.json
-
-# Probe this flake's claude-code against telemachos and pin both hosts to it (7 tiny real turns).
-bump-claude:
-    #!/usr/bin/env bash
-    set -euo pipefail
-    pkg=".#nixosConfigurations.{{ host }}.pkgs.claude-code"
-    version=$(nix eval --raw "$pkg.version")
-    pinned=$(rg -o -r '$1' 'claudeVersion = "([^"]+)";' "hosts/{{ host }}/telemachos.nix")
-    if [[ $version == "$pinned" ]]; then
-      echo "claude-code is still $version, no probe needed"
-      exit 0
-    fi
-    claude=$(nix build --no-link --print-out-paths "$pkg")
-    echo "claude-code $pinned -> $version, probing"
-    (cd ~/workspace/telemachos && PATH="$claude/bin:$PATH" just probe)
-    sd 'claudeVersion = "[^"]+";' "claudeVersion = \"$version\";" hosts/*/telemachos.nix
-    echo "pinned claude-code $version"
