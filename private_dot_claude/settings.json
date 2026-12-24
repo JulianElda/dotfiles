@@ -52,14 +52,14 @@
       "Edit(**/.env.*)",
       "Read(//home/julian/.local/share/kleidos/identity)"
     ],
-    "defaultMode": "auto",
     "ask": [
       "Bash(kleidos reveal:*)",
       "Bash(kleidos copy:*)",
       "Bash(kleidos export:*)"
-    ]
+    ],
+    "defaultMode": "auto"
   },
-  "model": "opus[1m]",
+  "model": "claude-opus-5-6",
   "hooks": {
     "PreToolUse": [
       {
@@ -101,6 +101,9 @@
       "effortLevel": "high"
     },
     "claude-opus-5-5": {
+      "effortLevel": "high"
+    },
+    "claude-opus-5-6": {
       "effortLevel": "high"
     }
   },
