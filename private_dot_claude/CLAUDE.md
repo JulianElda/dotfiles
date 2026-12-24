@@ -45,7 +45,10 @@ Interactive zsh aliases `ls` to `eza` and `cat` to `bat`; use `\ls`, `\cat` or
 ### Git & CI
 
 - `git`
-- `gh` (GitHub CLI) — read-only; never write/create (PRs, issues, comments, etc.) unless explicitly asked
+- `gh` (GitHub CLI) — read-only; never write/create (PRs, issues, comments, etc.) unless explicitly asked.
+  One exception, the backlog: in `JulianElda/telemachos`, create, edit, label, comment on and
+  close issues without asking each time, following that repo's `backlog` skill. Its PRs, code
+  and settings stay under the read-only rule.
 - `difft` (difftastic) — structural diff; `git difft` for a syntax-aware `git diff`
 - `lefthook` — git hooks runner (`lefthook run pre-commit`)
 - `actionlint` — GitHub Actions workflow linter
