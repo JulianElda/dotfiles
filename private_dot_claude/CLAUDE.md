@@ -87,6 +87,14 @@ Interactive zsh aliases `ls` to `eza` and `cat` to `bat`; use `\ls`, `\cat` or
 - `docker`
 - `docker compose`
 
+### Sentry
+
+- `sentry` — where the `sentry-cli` skill differs from this file, this file wins:
+  never pass a token as an argument (`sentry auth --token …`, see Secrets), and
+  never run its installers (`curl … | bash`, `npm install -g`, see System
+  Configuration).
+- Ask before running `sentry cli feedback`: it sends text to Sentry's maintainers.
+
 ## Secrets (kleidos)
 
 Credentials live in `kleidos`, an age-encrypted key/value vault. When a command
@@ -139,7 +147,9 @@ Dotfiles are managed with `chezmoi`. The source repo is `~/.local/share/chezmoi`
 - **Always edit the live file in `$HOME`, then run `chezmoi add <live-path>`** to
   propagate the change into the source repo.
 - **Never edit files under `~/.local/share/chezmoi` directly.** The source repo is
-  a destination, not a working copy.
+  a destination, not a working copy. The exception is files with no live copy:
+  `.chezmoiignore` and the repo files it lists (`README.md`, `CLAUDE.md`,
+  `install.sh`, …). Edit those in place.
 - Never run `chezmoi apply` to publish an edit — it pushes the source *onto*
   `$HOME` and would discard uncommitted live changes.
 - File mode is encoded in the source filename (`private_` = `0600`), so never
