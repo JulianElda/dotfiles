@@ -86,6 +86,12 @@ Interactive zsh aliases `ls` to `eza` and `cat` to `bat`; use `\ls`, `\cat` or
 
 - `docker`
 - `docker compose`
+- `vercel` (alias `vc`) — Vercel CLI, packaged in `~/.config/nixos/common/vercel.nix`
+  because nixpkgs lacks it. `vercel upgrade` can't update it: run `just fetch-vercel`
+  in `~/.config/nixos`, `chezmoi add` the manifest, then rebuild.
+- Ask before any `vercel` command that deploys or changes what is live: `vercel` with
+  no subcommand (it deploys), `deploy`, `--prod`, `redeploy`, `promote`, `rollback`,
+  `rolling-release`, `alias`, `remove`. Read-only ones (`list`, `inspect`) are fine.
 
 ### Sentry
 
