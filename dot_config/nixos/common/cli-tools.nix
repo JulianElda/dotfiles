@@ -70,6 +70,9 @@
     # media
     ffmpeg # includes ffprobe & ffplay
 
+    # deployment
+    (callPackage ./vercel.nix { }) # vercel, vc
+
     # dotfiles & secrets
     chezmoi
     age

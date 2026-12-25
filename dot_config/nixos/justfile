@@ -27,3 +27,12 @@ fetch-claude:
     # Through a variable, so a failed download leaves the old manifest in place.
     manifest=$(curl -fsSL "$releases/$version/manifest.zst.json")
     printf '%s\n' "$manifest" > common/claude-manifest.json
+
+# Fetch the newest Vercel CLI version and hash, which common/vercel.nix builds from.
+fetch-vercel:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    # Through a variable, so a failed download leaves the old manifest in place.
+    manifest=$(curl -fsSL https://registry.npmjs.org/@vercel/vc-native-linux-x64/latest |
+        jq -e '{version: (.version // error("no version")), hash: (.dist.integrity // error("no hash"))}')
+    printf '%s\n' "$manifest" > common/vercel-manifest.json
