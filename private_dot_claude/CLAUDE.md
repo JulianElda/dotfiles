@@ -101,6 +101,15 @@ Interactive zsh aliases `ls` to `eza` and `cat` to `bat`; use `\ls`, `\cat` or
   Configuration).
 - Ask before running `sentry cli feedback`: it sends text to Sentry's maintainers.
 
+### SonarQube
+
+- `sonar` (`sonarqube-cli` in nixpkgs) — SonarQube Cloud issues, projects and local
+  analysis. It has no saved login: always run it through kleidos, which supplies the
+  token and org:
+  `kleidos run --only SONARQUBE_CLI_TOKEN,SONARQUBE_CLI_ORG -- sonar list projects`
+- Never run `sonar auth login`; check the connection with `sonar auth status`, through
+  kleidos as above.
+
 ## Secrets (kleidos)
 
 Credentials live in `kleidos`, an age-encrypted key/value vault. When a command
