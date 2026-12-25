@@ -42,6 +42,9 @@
     shellcheck
     shfmt
 
+    # code quality
+    sonarqube-cli # sonar
+
     # search & edit
     ripgrep
     fd
