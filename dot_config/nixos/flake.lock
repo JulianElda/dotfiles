@@ -95,11 +95,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798135272,
-        "narHash": "sha256-ScUlCmldC9ndExBdLo+GPLeFXb3AEiXcsHex070szos=",
+        "lastModified": 1798183623,
+        "narHash": "sha256-k+fMenlh4Tvl8EpxpCZ78OhLDIoUhh84omuoH2yowIM=",
         "owner": "JulianElda",
         "repo": "typos",
-        "rev": "e63500546f6adf2057bacd412a56cba642d89fab",
+        "rev": "263d957e7492b671bee2ffe3109831b9cac6a777",
         "type": "github"
       },
       "original": {
