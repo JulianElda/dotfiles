@@ -25,3 +25,7 @@ pull-workspace:
 # Update the flake and claude-code, then rebuild NixOS.
 update-nixos:
     @just --justfile ~/.config/nixos/justfile update
+
+# Delete merged branches in every repo in ~/workspace. Opens Claude, which asks before deleting squash-merged ones.
+prune-workspace:
+    @cd ~/workspace && claude "/prune-branches Do this for every git repo directly under the current directory, not only one. Where a step says to stop, skip that repo, say why, and go on with the rest. Ask about all squash-merged candidates together at the end, grouped by repo."
