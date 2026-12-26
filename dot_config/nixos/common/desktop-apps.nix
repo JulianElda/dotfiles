@@ -1,5 +1,5 @@
 # Graphical applications and mime handlers.
-{ pkgs, ... }:
+{ pkgs, kairos, ... }:
 
 {
   home.packages = with pkgs; [
@@ -35,6 +35,7 @@
     kdePackages.partitionmanager
     kdePackages.spectacle
     kdePackages.plasma-vault
+    kairos.packages.${pkgs.stdenv.hostPlatform.system}.plasmoid # weather in the system tray
   ];
 
   xdg.mimeApps = {

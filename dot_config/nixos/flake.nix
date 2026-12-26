@@ -21,6 +21,12 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # The weather widget for the system tray.
+    kairos = {
+      url = "github:JulianElda/kairos";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     # The Claude Code lint hook, not the spell checker nixpkgs calls typos.
     typos = {
       url = "github:JulianElda/typos";
@@ -28,7 +34,7 @@
     };
   };
 
-  outputs = { self, nixpkgs, home-manager, plasma-manager, nix-index-database, typos, ... }:
+  outputs = { self, nixpkgs, home-manager, plasma-manager, nix-index-database, kairos, typos, ... }:
     let
       inherit (nixpkgs) lib;
 
@@ -46,7 +52,7 @@
           ({ pkgs, ... }: {
             home-manager.useGlobalPkgs = true;
             home-manager.useUserPackages = true;
-            home-manager.extraSpecialArgs = { inherit typos; };
+            home-manager.extraSpecialArgs = { inherit kairos typos; };
             # Move any file that would block activation into a timestamped backup
             # dir instead of a fixed *.hm-backup suffix, which can only hold one
             # generation and otherwise deadlocks every future rebuild.
