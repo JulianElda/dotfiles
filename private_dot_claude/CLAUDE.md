@@ -95,7 +95,15 @@ Interactive zsh aliases `ls` to `eza` and `cat` to `bat`; use `\ls`, `\cat` or
 
 ### Sentry
 
-- `sentry` — where the `sentry-cli` skill differs from this file, this file wins:
+- `sentry` — Sentry CLI v4 (issues, events, traces, logs, releases), packaged in
+  `~/.config/nixos/common/sentry.nix` because nixpkgs only has the older `sentry-cli`.
+  Don't use `sentry cli upgrade`: run `just fetch-sentry` in `~/.config/nixos`,
+  `chezmoi add` the manifest, then rebuild.
+- It has no saved login: always run it through kleidos, which supplies the token:
+  `kleidos run --only SENTRY_AUTH_TOKEN -- sentry issue list <org>/<project>`
+- Never run `sentry auth login`: a stored login takes priority over the vault's token.
+  Check the connection with `sentry auth status`, through kleidos as above.
+- Where the `sentry-cli` skill differs from this file, this file wins:
   never pass a token as an argument (`sentry auth --token …`, see Secrets), and
   never run its installers (`curl … | bash`, `npm install -g`, see System
   Configuration).
