@@ -76,6 +76,9 @@
     # deployment
     (callPackage ./vercel.nix { }) # vercel, vc
 
+    # monitoring
+    (callPackage ./sentry.nix { }) # sentry
+
     # dotfiles & secrets
     chezmoi
     age

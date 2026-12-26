@@ -36,3 +36,12 @@ fetch-vercel:
     manifest=$(curl -fsSL https://registry.npmjs.org/@vercel/vc-native-linux-x64/latest |
         jq -e '{version: (.version // error("no version")), hash: (.dist.integrity // error("no hash"))}')
     printf '%s\n' "$manifest" > common/vercel-manifest.json
+
+# Fetch the newest Sentry CLI version and hash, which common/sentry.nix builds from.
+fetch-sentry:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    # Through a variable, so a failed download leaves the old manifest in place.
+    manifest=$(curl -fsSL https://release-registry.services.sentry.io/apps/sentry/latest |
+        jq -e '{version: (.version // error("no version")), sha256: (.files["sentry-linux-x64"].checksums["sha256-hex"] // error("no hash"))}')
+    printf '%s\n' "$manifest" > common/sentry-manifest.json
