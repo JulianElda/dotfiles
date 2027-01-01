@@ -4,6 +4,9 @@
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 
+    # The servers run a stable release; raise this when a new one comes out.
+    nixpkgs-stable.url = "github:NixOS/nixpkgs/nixos-26.11";
+
     home-manager = {
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -34,11 +37,11 @@
     };
   };
 
-  outputs = { self, nixpkgs, home-manager, plasma-manager, nix-index-database, kairos, typos, ... }:
+  outputs = { self, nixpkgs, nixpkgs-stable, home-manager, plasma-manager, nix-index-database, kairos, typos, ... }:
     let
       inherit (nixpkgs) lib;
 
-      # Every directory under ./hosts is a machine. Bootstrapping a new host is
+      # Every directory under ./hosts is a desktop machine. Bootstrapping one is
       # therefore just "create hosts/<name>/" - this file never needs editing.
       hosts = lib.attrNames
         (lib.filterAttrs (_: type: type == "directory") (builtins.readDir ./hosts));
@@ -72,6 +75,12 @@
       };
     in
     {
-      nixosConfigurations = lib.genAttrs hosts mkHost;
+      nixosConfigurations = lib.genAttrs hosts mkHost // {
+        # Headless, on stable and without home-manager, so not under ./hosts.
+        nixos-minipc = nixpkgs-stable.lib.nixosSystem {
+          system = "x86_64-linux";
+          modules = [ ./servers/minipc/configuration.nix ];
+        };
+      };
     };
 }
