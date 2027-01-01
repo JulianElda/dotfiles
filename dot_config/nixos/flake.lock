@@ -7,11 +7,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798081427,
-        "narHash": "sha256-jG8yArUAT/y+3AZhlIkb5jQvKiLwk5zS7Osvq5U5FvY=",
+        "lastModified": 1798734104,
+        "narHash": "sha256-EBfOTNraBMMW7TN1BMB571D4r5aC3E7eRLOfl+CaSck=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "46141248e1f027240150fe3c140c25ec66523efa",
+        "rev": "74d075d0d6b249101f52b7c9c2ad9f3967442931",
         "type": "github"
       },
       "original": {
@@ -27,11 +27,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798313350,
-        "narHash": "sha256-yo0KbTyRzPBEN4y4B8Vr4KBzH8ZvkFHHdzv7Od/qbts=",
+        "lastModified": 1798482150,
+        "narHash": "sha256-Bx+hXpOBVIpU4r2aOVpBjChcyQwaDNYwuYP54GKutrc=",
         "owner": "JulianElda",
         "repo": "kairos",
-        "rev": "74b26b2d88a8e75aa2f84c3685e24a745a6e27ea",
+        "rev": "85bae417b3d33f3cae0270f39f1b029d40525bc5",
         "type": "github"
       },
       "original": {
@@ -47,11 +47,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797756384,
-        "narHash": "sha256-Bv8nKtl0ILD7Eat593E3jH4DOqHkiimDMb+G9YbQN5A=",
+        "lastModified": 1798363846,
+        "narHash": "sha256-m4/Px/hEb88eB3JI6fzZzzCkZIYVeFSjzyUIBO4HjLU=",
         "owner": "nix-community",
         "repo": "nix-index-database",
-        "rev": "4894db370ace3c3b695b176365a012301beff053",
+        "rev": "ba314c10f17fbbf1c07e3138c057b65af9d373cb",
         "type": "github"
       },
       "original": {
@@ -62,11 +62,11 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1797460341,
-        "narHash": "sha256-NxW4dvb9hbBje56jymYsBWiG0ychvcbDJknuLDnO7zE=",
+        "lastModified": 1798585937,
+        "narHash": "sha256-cFFBlN1oB3vUYCTO5xXnLITRXejvLt/Nu7qx63hJFRs=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
+        "rev": "0a961f2ba865a8881a7689536f72d7a37a9b0c9b",
         "type": "github"
       },
       "original": {
@@ -116,11 +116,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798183623,
-        "narHash": "sha256-k+fMenlh4Tvl8EpxpCZ78OhLDIoUhh84omuoH2yowIM=",
+        "lastModified": 1798183956,
+        "narHash": "sha256-Y0yRh5bYKEBDHc4iHQ4GVrQ5Z8ysEwsJitzcCl+5Gl8=",
         "owner": "JulianElda",
         "repo": "typos",
-        "rev": "263d957e7492b671bee2ffe3109831b9cac6a777",
+        "rev": "3f0049ec24a97d9d2afd6e56adb48177b186ee94",
         "type": "github"
       },
       "original": {
