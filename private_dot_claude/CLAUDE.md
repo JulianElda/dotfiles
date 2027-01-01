@@ -161,7 +161,32 @@ NixOS, so the system is declarative — packages cannot be installed imperativel
   `~/.config/nixos/common/cli-tools.nix` (CLI) and `common/desktop-apps.nix` (GUI).
 - Rebuild: `sudo nixos-rebuild switch --flake ~/.config/nixos`
 - `sudo` is password-gated and there is no TTY, so rebuilds cannot be run
-  unattended — make the edit, then ask the user to run the rebuild.
+  unattended — make the edit, then ask the user to run the rebuild. The mini PC is
+  the exception (see below).
+
+## Mini PC (nixos-minipc)
+
+Headless home server on the LAN: Celeron N3450 (4 cores, no AVX), 4 GB RAM, one
+120 GB SSD. Keep services light, and build on the desktop, not on it.
+
+- **Reach it** with `ssh -o BatchMode=yes nixos-minipc '<command>'` (user `julian`,
+  key login). Use that exact name: the alias `minipc` has no trusted host key. If host
+  key checking fails, stop and tell the user; never turn it off.
+- **Config**: `~/.config/nixos/servers/minipc/`, flake output `nixos-minipc`, on
+  `nixpkgs-stable` and without home-manager. Change it there, never on the machine;
+  `chezmoi add` applies as usual.
+- **sudo** needs `MINIPC_PASSWORD` from kleidos, sent over stdin. Keep the single
+  quotes, so that the password never reaches argv:
+  `kleidos run --only MINIPC_PASSWORD -- bash -c 'printf "%s\n" "$MINIPC_PASSWORD" | ssh -o BatchMode=yes nixos-minipc "sudo -S -k -p \"\" <command>"'`
+- **Deploy**, from `~/.config/nixos`:
+  1. `out=$(nix build --no-link --print-out-paths .#nixosConfigurations.nixos-minipc.config.system.build.toplevel)`
+  2. `nix copy --to ssh://julian@nixos-minipc "$out"`
+  3. With sudo as above, run `<out>/bin/switch-to-configuration dry-activate` and
+     read what would change.
+  4. With sudo, run `nix-env -p /nix/var/nix/profiles/system --set <out>`, then
+     `<out>/bin/switch-to-configuration switch`.
+- Read-only checks are fine at any time. Ask before step 4, a reboot, or anything that
+  could cut off SSH (firewall, network, sshd, users).
 
 ## Dotfiles (chezmoi)
 
