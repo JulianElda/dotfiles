@@ -25,6 +25,10 @@
   # Hostname is set per host (see hosts/<host>/default.nix).
   networking.networkmanager.enable = true;
 
+  # The home server (servers/minipc). The router's DNS only knows it as
+  # nixos-minipc; this adds the short name. Needs a fixed IPv4 in the Fritz!Box.
+  networking.hosts."192.168.178.32" = [ "minipc" "nixos-minipc" ];
+
   # Set your time zone.
   time.timeZone = "Europe/Berlin";
 
