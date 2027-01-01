@@ -16,6 +16,10 @@
 
   boot.tmp.useTmpfs = true;
 
+  # No host has a swap partition, so without this a memory spike (such as a big
+  # local compile during a rebuild) goes straight to the OOM killer.
+  zramSwap.enable = true;
+
   hardware.bluetooth.enable = true;
 
   # Hostname is set per host (see hosts/<host>/default.nix).
