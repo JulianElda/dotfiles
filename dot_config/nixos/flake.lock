@@ -27,11 +27,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798482150,
-        "narHash": "sha256-Bx+hXpOBVIpU4r2aOVpBjChcyQwaDNYwuYP54GKutrc=",
+        "lastModified": 1798779318,
+        "narHash": "sha256-y0rSwfTn35+DJOIWWJfhkJY8iKp3s4ou/QgLmiKfXy8=",
         "owner": "JulianElda",
         "repo": "kairos",
-        "rev": "85bae417b3d33f3cae0270f39f1b029d40525bc5",
+        "rev": "2e487c1df56d79e1963f5953402d110ef546537e",
         "type": "github"
       },
       "original": {
@@ -133,11 +133,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798183956,
-        "narHash": "sha256-Y0yRh5bYKEBDHc4iHQ4GVrQ5Z8ysEwsJitzcCl+5Gl8=",
+        "lastModified": 1798778794,
+        "narHash": "sha256-et0BCuBGcJ0BTu86WPjL6+jqB0MO6GVAaHrqClz5QAE=",
         "owner": "JulianElda",
         "repo": "typos",
-        "rev": "3f0049ec24a97d9d2afd6e56adb48177b186ee94",
+        "rev": "78c763c8a2534ec0b90e7acd4b84927fdb0b66ba",
         "type": "github"
       },
       "original": {
