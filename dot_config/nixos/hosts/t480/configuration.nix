@@ -4,7 +4,6 @@
   imports = [
     ../../common/configuration.nix
     ./hardware.nix
-    ./workaround.nix
   ];
 
   networking.hostName = "t480";
